@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}All users{% endblock %}
+
+{% block content %}
+<div class="list-toolbar">
+  <p class="record-count" style="text-align:left;">{{ users|length }} record{{ 's' if users|length != 1 else '' }}</p>
+  <a href="{{ url_for('register') }}" class="btn btn-primary">+ Add user</a>
+</div>
+
+{% if users %}
+<table class="ledger">
+  <thead>
+    <tr>
+      <th>No.</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+    <tr>
+      <td><span class="tag-id">No. {{ '%03d'|format(user.id) }}</span></td>
+      <td class="name-cell">{{ user.name }}</td>
+      <td class="mono-cell">{{ user.email }}</td>
+      <td class="mono-cell">{{ user.phone or '—' }}</td>
+      <td>
+        <div class="row-actions">
+          <a href="{{ url_for('view_user', user_id=user.id) }}" class="btn btn-ghost btn-sm">View</a>
+          <a href="{{ url_for('edit_user', user_id=user.id) }}" class="btn btn-ghost btn-sm">Edit</a>
+          <form action="{{ url_for('delete_user', user_id=user.id) }}" method="POST"
+                onsubmit="return confirm('Delete {{ user.name }}? This can\'t be undone.');">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  <p class="eyebrow">No records yet</p>
+  <p>Add the first entry to start the registry.</p>
+  <a href="{{ url_for('register') }}" class="btn btn-primary" style="margin-top:12px;">+ Add user</a>
+</div>
+{% endif %}
+{% endblock %}

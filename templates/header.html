@@ -1,0 +1,9 @@
+<header class="masthead">
+  <div>
+    <p class="eyebrow">Registry</p>
+    <h1 class="title">{{ page_title or "User Management" }}</h1>
+  </div>
+  {% if session.get('user_name') %}
+  <p class="record-count">Signed in as<br>{{ session['user_name'] }}</p>
+  {% endif %}
+</header>

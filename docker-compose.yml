@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: user_management
+    volumes:
+      - type: volume          # ← this was missing
+        source: mysql_data
+        target: /var/lib/mysql
+      - type: bind            # ← for local file mounts
+        source: ./schema.sql
+        target: /docker-entrypoint-initdb.d/schema.sql
+
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: user_management
+    depends_on:
+      - db
+
+volumes:
+  mysql_data:
+    

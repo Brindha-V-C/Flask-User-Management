@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ user.name }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('users') }}" class="back-link">&larr; Back to registry</a>
+
+<div class="card">
+  <p class="eyebrow">Record <span class="tag-id">No. {{ '%03d'|format(user.id) }}</span></p>
+  <h2 class="form-heading">{{ user.name }}</h2>
+
+  <dl class="detail-list">
+    <div class="detail-row">
+      <dt>Email</dt>
+      <dd class="mono-cell">{{ user.email }}</dd>
+    </div>
+    <div class="detail-row">
+      <dt>Phone</dt>
+      <dd class="mono-cell">{{ user.phone or '—' }}</dd>
+    </div>
+    <div class="detail-row">
+      <dt>Address</dt>
+      <dd>{{ user.address or '—' }}</dd>
+    </div>
+    <div class="detail-row">
+      <dt>Member since</dt>
+      <dd class="mono-cell">{{ user.created_at }}</dd>
+    </div>
+  </dl>
+
+  <div class="form-actions">
+    <a href="{{ url_for('edit_user', user_id=user.id) }}" class="btn btn-primary">Edit</a>
+    <form action="{{ url_for('delete_user', user_id=user.id) }}" method="POST"
+          onsubmit="return confirm('Delete {{ user.name }}? This can\'t be undone.');">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

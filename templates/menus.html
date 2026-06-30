@@ -1,0 +1,6 @@
+<nav class="menubar">
+  <a href="{{ url_for('users') }}" class="{{ 'active' if request.endpoint == 'users' else '' }}">All Users</a>
+  <a href="{{ url_for('password_change') }}" class="{{ 'active' if request.endpoint == 'password_change' else '' }}">Change Password</a>
+  <span class="menubar-spacer"></span>
+  <a href="{{ url_for('logout') }}" class="menubar-logout">Logout</a>
+</nav>
